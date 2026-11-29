@@ -17,8 +17,9 @@
   font-display: swap;
 }
 
+:root { font-synthesis: none; }
 h1, h2 { font-family: var(--font-display); }
-.drop-line { display: block; }
+.drop-line { display: block; white-space: nowrap; }
 .kinetic-word-mask, .kinetic-char-mask, .kinetic-line-mask {
   vertical-align: baseline;
   overflow: visible !important;

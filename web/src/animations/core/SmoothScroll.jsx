@@ -7,9 +7,8 @@ import { useAnimations } from './motion.config';
 let activeScroll;
 
 export function scrollToPosition(target, smooth = true) {
-  const margin = typeof target === 'number' ? 0 : Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
   if (activeScroll) {
-    activeScroll.scrollTo(target, { offset: -margin, immediate: !smooth });
+    activeScroll.scrollTo(target, { immediate: !smooth });
   } else if (typeof target === 'number') {
     window.scrollTo({ top: target, behavior: smooth ? 'smooth' : 'instant' });
   } else {

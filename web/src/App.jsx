@@ -204,7 +204,7 @@ function Hero({ paused }) {
       <div className="hero-layout wrap">
         <div className="hero-copy">
           <p className="eyebrow hero-kicker"><span className="signal" aria-hidden="true" /> Multi-agent security platform</p>
-          <CursorGlow><DropText lines={['Cybersecurity', 'tools, built to', 'work together.']} /></CursorGlow>
+          <CursorGlow><DropText lines={['Eight agents.', 'One pride.']} /></CursorGlow>
           <BlurText className="lead">CRIMSON is building one workspace for specialised security agents across code, applications and infrastructure. Each agent will review a distinct security domain and report its findings with supporting evidence.</BlurText>
           <div className="actions">
             <MagneticButton as={SectionLink} className="button primary" section="agents">Explore agents</MagneticButton>
@@ -315,7 +315,7 @@ function Architecture() {
             {agentBranches.map(path => <path key={path + '-signal'} d={path} pathLength="100" className="branch-signal" />)}
           </svg>
           <div className="network-agents">
-            {agents.slice(0, 3).map(agent => (
+            {agents.map(agent => (
               <a key={agent.id} className="network-node" href={'#/agent/' + agent.id}><Icon name={agent.mark} />{agent.name}</a>
             ))}
           </div>
@@ -455,14 +455,18 @@ function AgentPage({ agent }) {
 
 const landingSections = new Set(['/agents', '/workflow', '/codefence', '/lab']);
 const readRoute = () => window.location.hash.slice(1) || '/';
+const motionKey = 'crimson:motion-paused';
+function readMotion() {
+  try { return localStorage.getItem(motionKey) === 'true'; } catch { return false; }
+}
 const pageFor = route => route === '/workspace' || route.startsWith('/agent/') ? route : '/';
 
 export default function App() {
   const [route, setRoute] = useState(readRoute);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(readMotion);
   const systemReduced = useReducedMotion();
   const previousRoute = useRef(route);
-  const motionPaused = useRef(false);
+  const motionPaused = useRef(paused);
   const isAgentRoute = route.startsWith('/agent/');
   const agent = agents.find(item => route === '/agent/' + item.id);
   const isWorkspace = route === '/workspace';
@@ -499,6 +503,7 @@ export default function App() {
           : <Landing paused={paused} />}
       <Footer paused={paused} systemReduced={systemReduced} toggleMotion={() => {
         motionPaused.current = !motionPaused.current;
+        try { localStorage.setItem(motionKey, String(motionPaused.current)); } catch { /* storage may be unavailable */ }
         setPaused(motionPaused.current);
       }} />
     </div>

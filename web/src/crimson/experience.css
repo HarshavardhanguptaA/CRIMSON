@@ -111,7 +111,7 @@
   position: absolute;
   z-index: -1;
   inset: 16% -2% 5%;
-  background: radial-gradient(ellipse at var(--lamp, 50%) 70%, #a908376e, #4f051e47 35%, transparent 67%);
+  background: radial-gradient(ellipse closest-side at var(--lamp, 50%) 55%, #a908376e, #4f051e47 35%, transparent 67%);
   translate: 0 var(--depth-y, 0px);
   pointer-events: none;
 }
@@ -284,7 +284,7 @@
 .agent-tile .agent-icon { position: absolute; top: 15px; left: 17px; background: #130a12; }
 .agent-tile .agent-status { position: absolute; top: 20px; right: 17px; color: #e0b7c6; }
 .agent-tile .in-development { color: #ffc3d3; }
-.agent-tile .agent-name { position: relative; z-index: 1; font-size: 1.0625rem; line-height: 1.16; overflow-wrap: anywhere; }
+.agent-tile .agent-name { position: relative; z-index: 1; font-size: 1.0625rem; line-height: 1.16; overflow-wrap: normal; }
 .agent-tile .agent-domain { position: relative; z-index: 1; max-width: 33ch; padding-right: 14px; }
 .agent-tile .row-chevron { position: absolute; z-index: 1; right: 13px; bottom: 18px; transition: transform 300ms var(--motion-ease), color 300ms ease; }
 .agent-tile:hover .row-chevron, .agent-tile:focus-visible .row-chevron { transform: translateX(3px); color: var(--blush); }

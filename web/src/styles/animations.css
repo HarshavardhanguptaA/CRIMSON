@@ -92,13 +92,13 @@
   stroke-width: 1.6;
   filter: drop-shadow(0 0 3px #ff0b55a5);
 }
-.tracing-beam {
+.tracing-beam { position: relative;
   display: grid;
   grid-template-columns: 39px minmax(0, 1fr);
   gap: 12px;
   max-width: 900px;
 }
-.tracing-beam > svg { width: 100%; height: 100%; align-self: stretch; }
+.tracing-beam > svg { position: absolute; inset: 0 auto 0 0; width: 30px; height: 100%; } .tracing-beam > :not(svg) { grid-column: 2; }
 .tracing-beam > svg path { vector-effect: non-scaling-stroke; stroke-width: 1.5; }
 .tracing-beam > svg path:first-of-type { stroke: #ff98b241; }
 .collaboration-flow, .roadmap-steps {
@@ -125,7 +125,7 @@
   .page-trails { opacity: .55; }
   .roadmap-steps { grid-template-columns: 1fr; }
   .roadmap-steps li + li { border-left: 0; border-top: 1px solid var(--line); }
-  .tracing-beam { grid-template-columns: 22px minmax(0, 1fr); gap: 5px; }
+  .tracing-beam { position: relative; grid-template-columns: 22px minmax(0, 1fr); gap: 5px; }
 }
 @media (max-width: 600px) {
   .landing .hero-ambient {
