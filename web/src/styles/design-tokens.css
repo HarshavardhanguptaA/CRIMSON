@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark;
+  --black: #000;
+  --background: var(--black);
+  --surface: #121014;
+  --crimson: #cf0f47;
+  --pink: #ff0b55;
+  --blush: #ffdede;
+  --accent: #ff829f;
+  --text: #f7f1f2;
+  --muted: #bcb0b6;
+  --line: #ffffff20;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --font-sans: "General Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Clash Display", var(--font-sans);
+  --content-width: 1200px;
+  --content-gutter: 48px;
+  --section-space: 82px;
+  --panel-radius: 12px;
+  --glass-border: #ffdede24;
+  --glass-blur: 11px;
+  --glass-shadow: 0 25px 60px #030204a6;
+  --control-radius: 13px;
+  --control-item-radius: 9px;
+  --control-surface: #140d14ad;
+  --control-reflection: linear-gradient(155deg, #ffdede24, #8b2b5128 54%, #ffdede13);
+  --heading-size: clamp(2.15rem, 4vw, 3.5rem);
+  --motion-ease: cubic-bezier(0.2, 0.76, 0.25, 1);
+  font-family: var(--font-sans);
+}
+@media (max-width: 980px) { :root { --content-gutter: 30px; --section-space: 65px; } }
+@media (max-width: 760px) { :root { --content-gutter: 18px; } }
+@media (max-width: 560px) { :root { --content-gutter: 16px; --section-space: 50px; } }

@@ -1,0 +1,51 @@
+@font-face {
+  font-family: "Clash Display";
+  src: url('/fonts/ClashDisplay-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url('/fonts/GeneralSans-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+h1, h2 { font-family: var(--font-display); }
+.drop-line { display: block; }
+.kinetic-word-mask, .kinetic-char-mask, .kinetic-line-mask {
+  vertical-align: baseline;
+  overflow: visible !important;
+  clip-path: inset(-.06em -.04em -.2em);
+}
+.kinetic-text { display: block; }
+.cursor-type { transform-origin: 44% 56%; }
+.scroll-text { transform-origin: left center; }
+.glitch-text {
+  position: relative;
+  color: var(--muted);
+  font: .75rem / 1.35 var(--mono);
+}
+.glitch-slice {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--accent);
+  clip-path: inset(35% 0 46% 0);
+  opacity: 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-experience:not([data-motion="paused"]) .hero-preview:hover .glitch-slice {
+    animation: signal-slice 420ms steps(2, end) both;
+  }
+}
+@keyframes signal-slice {
+  15%, 45% { opacity: .85; transform: translateX(-2px); }
+  25%, 65% { opacity: .45; transform: translateX(2px); }
+}

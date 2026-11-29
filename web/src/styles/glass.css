@@ -1,0 +1,39 @@
+.glass-reflection, .border-beam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.glass-reflection {
+  z-index: 1;
+  opacity: var(--edge-intensity, 0);
+  background: radial-gradient(260px circle at var(--light-x, 65%) var(--light-y, 0%),
+      #ff9fb024, #ff668113 38%, transparent 72%);
+  transition: opacity 200ms ease;
+}
+.glass-reflection::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(190px circle at var(--light-x, 65%) var(--light-y, 0%), #ffe4ebd4, #ff6a9780, transparent 75%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.agent-tile:focus-visible .glass-reflection { opacity: 0.8; }
+.magic-bento .agent-tile {
+  background: linear-gradient(144deg, #ffc3d215 0%, transparent 46%), linear-gradient(156deg, #21111bd9, #10080edb 86%);
+}
+.border-beam {
+  z-index: 2;
+  padding: 1px;
+  overflow: hidden;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.border-beam-light {
+  position: absolute;
+  width: 120px;
+  aspect-ratio: 1;
+  offset-path: rect(0 auto auto 0 round 11px);
+  background: radial-gradient(circle, #fff0f4 2%, #ff0b55c2 29%, transparent 68%);
+}

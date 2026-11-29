@@ -1,0 +1,10 @@
+Clash Display Variable and General Sans Variable
+Indian Type Foundry, distributed by Fontshare as original, unmodified WOFF2 files.
+https://www.fontshare.com/fonts/clash-display
+https://www.fontshare.com/fonts/general-sans
+ITF Free Font License: https://www.fontshare.com/licenses/itf-ffl
+
+JetBrains Mono Regular
+JetBrains, original WOFF2 from the JetBrains Mono repository.
+https://www.jetbrains.com/lp/mono/
+SIL Open Font License 1.1. See JetBrainsMono-OFL.txt.
