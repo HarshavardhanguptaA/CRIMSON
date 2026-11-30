@@ -22,16 +22,32 @@ function makeTorus(segments, tubeSegments) {
   return points;
 }
 
-function renderTorus(context, points, centerX, centerY, size, time, pointer, dots) {
+const glyphSize = 14;
+const ink = ['#da164c', '#ff6087'];
+
+function makeAtlas(fontSize, ratio) {
+  const cell = glyphSize * Math.ceil(ratio);
+  const atlas = document.createElement('canvas');
+  atlas.width = glyphs.length * cell;
+  atlas.height = ink.length * cell;
+  const ctx = atlas.getContext('2d');
+  ctx.font = fontSize * Math.ceil(ratio) + 'px monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ink.forEach((color, row) => {
+    ctx.fillStyle = color;
+    [...glyphs].forEach((glyph, col) => ctx.fillText(glyph, (col + .5) * cell, (row + .5) * cell));
+  });
+  return { atlas, cell };
+}
+
+function renderTorus(context, points, centerX, centerY, size, time, pointer, dots, { atlas, cell }) {
   const ax = time * 0.15 + pointer.y * 0.74;
   const ay = time * 0.24 + pointer.x * 0.74;
   const az = time * 0.11 - 0.4;
   const [cx, sx, cy, sy, cz, sz] = [Math.cos(ax), Math.sin(ax), Math.cos(ay), Math.sin(ay), Math.cos(az), Math.sin(az)];
   const step = size < 105 ? 5 : 6;
 
-  context.font = (dots ? '8px' : '10px') + ' monospace';
-  context.textAlign = 'center';
-  context.textBaseline = 'middle';
   context.globalCompositeOperation = 'lighter';
   for (const [x, y, z] of points) {
     const tiltY = y * cx - z * sx;
@@ -43,10 +59,15 @@ function renderTorus(context, points, centerX, centerY, size, time, pointer, dot
     const py = Math.round((centerY + (spinX * sz + tiltY * cz) * scale) / step) * step;
     const light = Math.max(0, Math.min(1, (3.5 - depth) / 7));
     const glint = Math.hypot(px - pointer.px, py - pointer.py) < size * 0.65;
-    context.fillStyle = light > 0.65 ? '#ff6087' : '#da164c';
+    const row = light > .65 ? 1 : 0;
     context.globalAlpha = 0.15 + light * 0.43 + (glint ? 0.17 : 0);
-    if (dots && light < 0.58) context.fillRect(px, py, 1.3, 1.3);
-    else context.fillText(glyphs[Math.round(light * (glyphs.length - 1))], px, py);
+    if (dots && light < .58) {
+      context.fillStyle = ink[row];
+      context.fillRect(px, py, 1.3, 1.3);
+      continue;
+    }
+    const column = Math.round(light * (glyphs.length - 1));
+    if (column) context.drawImage(atlas, column * cell, row * cell, cell, cell, px - glyphSize / 2, py - glyphSize / 2, glyphSize, glyphSize);
   }
 }
 
@@ -67,6 +88,13 @@ export function AsciiScene({ paused }) {
     let height = 0;
     let compact = false;
     let points = [];
+    let atlas;
+    const styles = new Map();
+    function setStyle(name, value) {
+      if (styles.get(name) === value) return;
+      styles.set(name, value);
+      stage.style.setProperty(name, value);
+    }
     let inView = false;
     let frame = 0;
     let lastTime = 0;
@@ -77,8 +105,8 @@ export function AsciiScene({ paused }) {
       context.clearRect(0, 0, width, height);
       const centerX = width * 0.5 + pointer.x * 13;
       const centerY = height * 0.47 + pointer.y * 10;
-      const size = Math.min(width, height) * 0.142;
-      renderTorus(context, points, centerX, centerY, size, timeRef.current, pointer, compact);
+      const size = Math.min(width, height) * 0.165;
+      renderTorus(context, points, centerX, centerY, size, timeRef.current, pointer, compact, atlas);
       renderParticles(context, compact ? 36 : 94, centerX, centerY, size, timeRef.current, pointer);
       context.globalAlpha = 1;
       context.globalCompositeOperation = 'source-over';
@@ -93,12 +121,12 @@ export function AsciiScene({ paused }) {
         pointer.y += (target.y - pointer.y) * 0.16;
         pointer.px = target.active ? width * (0.5 + pointer.x * 0.5) : -1000;
         pointer.py = target.active ? height * (0.5 + pointer.y * 0.5) : -1000;
-        stage.style.setProperty('--view-x', (pointer.x * 16).toFixed(2) + 'px');
-        stage.style.setProperty('--view-y', (pointer.y * 12).toFixed(2) + 'px');
-        stage.style.setProperty('--tilt-x', (pointer.y * -7).toFixed(2) + 'deg');
-        stage.style.setProperty('--tilt-y', (pointer.x * 9).toFixed(2) + 'deg');
-        stage.style.setProperty('--lamp', (50 + pointer.x * 30).toFixed(1) + '%');
-        if (!compact) stage.style.setProperty('--depth-y', Math.min(window.scrollY * 0.17, 118) + 'px');
+        setStyle('--view-x', (pointer.x * 16).toFixed(2) + 'px');
+        setStyle('--view-y', (pointer.y * 12).toFixed(2) + 'px');
+        setStyle('--tilt-x', (pointer.y * -7).toFixed(2) + 'deg');
+        setStyle('--tilt-y', (pointer.x * 9).toFixed(2) + 'deg');
+        setStyle('--lamp', (50 + pointer.x * 30).toFixed(1) + '%');
+        if (!compact) setStyle('--depth-y', Math.min(window.scrollY * 0.17, 118) + 'px');
         draw();
       }
       frame = requestAnimationFrame(tick);
@@ -130,6 +158,7 @@ export function AsciiScene({ paused }) {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      atlas = makeAtlas(compact ? 8 : 10, ratio);
       points = compact ? makeTorus(60, 6) : makeTorus(112, 10);
       draw();
     }

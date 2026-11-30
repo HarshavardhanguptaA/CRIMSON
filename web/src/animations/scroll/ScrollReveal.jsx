@@ -11,6 +11,7 @@ export function ScrollReveal({ children, className, as: Element = 'div', ...prop
     gsap.from(root.current, {
       y: 23, scale: 0.985, clipPath: 'inset(0 0 14% 0 round 12px)',
       duration: timing.surface, ease: timing.ease,
+      onComplete: () => gsap.set(root.current, { clearProps: 'clipPath,transform' }),
       scrollTrigger: { trigger: root.current, start: 'top 91%', once: true },
     });
   }, { scope: root, dependencies: [enabled], revertOnUpdate: true });

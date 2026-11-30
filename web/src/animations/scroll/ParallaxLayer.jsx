@@ -7,7 +7,7 @@ export function ParallaxLayer({ children, className, distance = 100 }) {
   const enabled = useAnimations();
   useGSAP(() => {
     if (!enabled) return;
-    const stage = layer.current.closest('main');
+    const stage = layer.current.closest('main') || document.documentElement;
     gsap.fromTo(layer.current, { y: -distance / 2 }, {
       y: distance, ease: 'none',
       scrollTrigger: { trigger: stage, start: 'top top', end: 'bottom bottom', scrub: 0.8 },

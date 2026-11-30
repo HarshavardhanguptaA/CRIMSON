@@ -6,7 +6,7 @@ import { splitText } from './SplitText';
 import { FallingText, fallingWords } from './FallingText';
 import { useTypographyReady } from '../hooks/useTypographyReady';
 
-export function MaskReveal({ children, id, variant = 'lines' }) {
+export function MaskReveal({ children, id, as: Heading = 'h2', immediate = false, variant = 'lines' }) {
   const target = useRef(null);
   const enabled = useAnimations();
   const fontsReady = useTypographyReady();
@@ -17,19 +17,19 @@ export function MaskReveal({ children, id, variant = 'lines' }) {
       autoSplit: variant === 'lines',
       onSplit(instance) {
         const options = variant === 'chars'
-          ? { yPercent: 112, rotationX: -42, stagger: 0.022, ease: timing.ease }
+          ? { yPercent: 112, rotationX: -42, stagger: { each: .022, amount: .36 }, ease: timing.ease }
           : variant === 'words'
             ? { ...fallingWords, ease: timing.drop }
             : { yPercent: 104, skewY: 4, stagger: 0.11, ease: timing.ease };
         return gsap.from(instance[variant], {
           ...options,
           duration: timing.text,
-          scrollTrigger: { trigger: target.current, start: 'top 87%', once: true },
+          scrollTrigger: immediate ? undefined : { trigger: target.current, start: 'top 85%', once: true },
         });
       },
     });
     return () => split.revert();
-  }, { scope: target, dependencies: [enabled, fontsReady, variant, children], revertOnUpdate: true });
+  }, { scope: target, dependencies: [enabled, fontsReady, variant, children, immediate], revertOnUpdate: true });
 
-  return <h2 id={id} className="section-title" data-kinetic={variant}><FallingText ref={target}>{children}</FallingText></h2>;
+  return <Heading id={id} className="section-title" data-kinetic={variant}><FallingText ref={target}>{children}</FallingText></Heading>;
 }
