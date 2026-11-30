@@ -3,7 +3,7 @@ import { reducedMotion } from '../hooks/useReducedMotion';
 
 function followPointer(event) {
   const surface = event.currentTarget;
-  if (event.pointerType === 'touch' || reducedMotion() || surface.closest('[data-motion="paused"]')) return;
+  if (event.pointerType === 'touch' || reducedMotion()) return;
   const { x, y } = pointerPosition(event);
   surface.style.setProperty('--light-x', (x + 0.5) * 100 + '%');
   surface.style.setProperty('--light-y', (y + 0.5) * 100 + '%');

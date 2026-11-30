@@ -12,6 +12,7 @@ export function MaskReveal({ children, id, as: Heading = 'h2', immediate = false
   const fontsReady = useTypographyReady();
   useGSAP(() => {
     if (!enabled || !fontsReady) return;
+    delete target.current.dataset.revealed;
     const type = variant === 'chars' ? 'chars,words' : variant;
     const split = splitText(target.current, type, {
       autoSplit: variant === 'lines',
@@ -24,7 +25,9 @@ export function MaskReveal({ children, id, as: Heading = 'h2', immediate = false
         return gsap.from(instance[variant], {
           ...options,
           duration: timing.text,
-          scrollTrigger: immediate ? undefined : { trigger: target.current, start: 'top 85%', once: true },
+          immediateRender: immediate,
+          onComplete: () => { if (target.current) target.current.dataset.revealed = ''; },
+          scrollTrigger: immediate ? undefined : { trigger: target.current, start: 'top bottom', once: true },
         });
       },
     });

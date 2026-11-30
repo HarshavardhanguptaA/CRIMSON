@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { MaskReveal, ScrollReveal, TracingBeam, useArchitectureTimeline } from '../animations';
 import { agents } from '../data/agents';
 import { AgentSigil } from '../components/AgentSigil';
-import { lionIcon } from '../components/BrandArt';
+import { Icon, lionIcon } from '../components/BrandArt';
 
 const fields = ['Source agent', 'Input reference', 'Location', 'Severity', 'Evidence', 'Proposed change'];
 
@@ -28,8 +28,10 @@ export default function Route() {
         const node = link.getBoundingClientRect();
         const endX = node.left + node.width / 2 - origin.left;
         const endY = node.top - origin.top;
-        const turn = y + 15 + i % 4 * 5;
-        return 'M' + x + ' ' + y + 'V' + turn + 'H' + endX + 'V' + endY;
+        const turn = y + 14 + i % 4 * 6;
+        const lowerRow = endY - y > 100;
+        const elbow = lowerRow ? Math.max(4, node.left - origin.left + 2) : endX;
+        return 'M' + x + ' ' + y + 'V' + turn + 'H' + elbow + 'V' + endY + 'H' + endX;
       });
       setPaths(current => current.every((path, index) => path === next[index]) ? current : next);
     };
@@ -39,7 +41,7 @@ export default function Route() {
     return () => observer.disconnect();
   }, []);
 
-  return <section id="workflow" className="section wrap route-section" ref={scope} tabIndex={-1} data-light="50 40 .75" data-thread-anchor>
+  return <section id="workflow" className="section wrap route-section" ref={scope} tabIndex={-1} data-light="52 33 .4" data-thread-anchor>
     <header><p className="eyebrow">Planned architecture · not yet connected</p><MaskReveal>How a finding would travel.</MaskReveal></header>
     <div className="route-map" ref={map}>
       <span className="network-node">Input</span>
@@ -56,13 +58,13 @@ export default function Route() {
     </div>
     <span className="route-stem" aria-hidden="true" />
     <TracingBeam>
-      <ScrollReveal className="glass finding-record">
+      <ScrollReveal className="finding-record">
         <p className="eyebrow">Draft record structure · no data</p>
         <h3>Finding record</h3>
-        <dl>{fields.map(field => <div key={field}><dt>{field}</dt></div>)}</dl>
+        <dl>{fields.map(field => <div key={field}><dt>{field}</dt><dd aria-hidden="true">—</dd></div>)}</dl>
       </ScrollReveal>
     </TracingBeam>
     <span className="route-stem" aria-hidden="true" />
-    <a className="network-node" href="#/workspace">Workspace</a>
+    <a className="network-node" href="#/workspace">Workspace <Icon className="architecture-arrow" name="chevron" /></a>
   </section>;
 }

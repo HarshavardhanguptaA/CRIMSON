@@ -73,7 +73,7 @@ export function CodeFenceLab({ agentId }) {
   const content = contracts ? <ChoiceTabs label="Contract example"
     options={lessons.map(({ id, title }) => ({ value: id, label: title }))}
     value={selected} onChange={setSelected} className="lab-tabs">{comparison()}</ChoiceTabs> : comparison();
-  return <div className="lab glass">
+  return <div className="lab">
     {agentId ? content : <ChoiceTabs label="Example domain" options={fieldDomains}
       value={domain} onChange={value => { setDomain(value); setSide('before'); }} className="lab-tabs">{content}</ChoiceTabs>}
   </div>;

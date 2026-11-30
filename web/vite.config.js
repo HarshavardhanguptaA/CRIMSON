@@ -8,7 +8,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          choreography: ['gsap', 'gsap/ScrollTrigger', 'gsap/SplitText', 'lenis'],
+          choreography: ['gsap', 'gsap/ScrollTrigger', 'gsap/SplitText'],
           gestures: ['motion/react'],
         },
       },

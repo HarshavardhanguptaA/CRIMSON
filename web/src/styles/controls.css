@@ -1,62 +1,37 @@
-.glass-selection {
+.selection {
   display: flex;
   align-items: stretch;
-  gap: 3px;
-  padding: 4px;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--control-radius);
-  background: var(--control-surface);
-  box-shadow: inset 0 1px #ffdede13;
-  backdrop-filter: blur(var(--glass-blur));
+  flex-wrap: wrap;
+  gap: 0 var(--selection-gap, var(--s-5));
+  min-width: 0;
 }
 
-.glass-selection .glass-option {
+.selection-option {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
   min-width: 0;
-  min-height: 40px;
-  padding: 7px 14px;
+  padding: var(--s-2) 0;
   border: 0;
-  border-radius: var(--control-item-radius);
-  color: var(--muted);
   background: transparent;
-  font: 540 .875rem / 1.25 var(--font-sans);
-  text-align: center;
+  color: var(--muted);
+  font: var(--font-medium) var(--size-small)/1.35 var(--font-sans);
+  text-align: start;
   cursor: pointer;
-  transition: color 180ms ease, background-color 180ms ease;
+  transition: color var(--t-fast) var(--e-out);
 }
 
-.glass-selection .glass-option:is(:hover, :focus-visible, [data-selected]) { color: var(--text); }
-.glass-option:not([data-selected]):hover { background: #ffdede0c; }
-.glass-option:focus-visible { z-index: 2; outline-offset: -2px; }
-.glass-option-label { position: relative; }
-.glass-indicator {
+.selection .selection-option:is(:hover, :focus-visible, [data-selected]) { color: var(--text); }
+.selection-option:focus-visible { z-index: var(--z-raised); outline-offset: 3px; }
+.selection-indicator {
   position: absolute;
-  z-index: -1;
-  inset: 0;
+  inset: auto 0 1px;
+  height: 1px;
+  background: var(--accent);
   pointer-events: none;
-  border: 1px solid #ffdede4a;
-  border-radius: inherit;
-  background: var(--control-reflection);
-  box-shadow: inset 0 1px #ffdede38, inset 0 -1px #aa2a5360, 0 2px 8px #0007;
 }
 
-.site-nav nav.glass-selection { gap: 3px; }
-.site-nav .glass-option { min-height: 36px; }
-.lesson-controls { width: fit-content; max-width: calc(100% - 32px); margin: 10px 16px 0; }
-.motion-settings { position: relative; color: var(--muted); font-size: .875rem; }
-.motion-settings summary { padding-block: 9px; cursor: pointer; }
-.motion-settings summary:hover { color: var(--text); }
-.motion-settings .glass-selection { width: fit-content; }
-.motion-settings p { max-width: 24ch; }
-
-@media (max-width: 760px) {
-  .site-nav .glass-option { padding-inline: 10px; }
-  .lesson-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100% - 32px); }
-}
-@media (max-width: 560px) {
-  .site-nav nav.glass-selection { margin-block: 3px 4px; justify-content: stretch; }
-  .site-nav nav .glass-option { flex: 1; }
-}
+.selection[data-axis="vertical"] { display: block; }
+.selection[data-axis="vertical"] .selection-indicator { inset: var(--s-2) auto var(--s-2) 0; width: 2px; height: auto; }

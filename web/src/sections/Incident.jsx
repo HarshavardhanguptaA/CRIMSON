@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { DecryptedText, MaskReveal, PinnedSection, scrollToPosition, responsiveSurface } from '../animations';
+import { AnimatePresence, motion } from 'motion/react';
+import { DecryptedText, MaskReveal, scrollToPosition } from '../animations';
 import { gsap, useGSAP } from '../animations/core/gsap.config';
 import { useAnimations } from '../animations/core/motion.config';
 import { useTypographyReady } from '../animations/hooks/useTypographyReady';
@@ -9,7 +10,7 @@ import { agents } from '../data/agents';
 import { incidentSteps } from '../data/incident';
 import { SectionLink } from '../routing';
 
-const incidentDistance = () => window.innerHeight * 2;
+const names = new Map(agents.map(agent => [agent.id, agent]));
 
 function IncidentIntro() {
   const ref = useRef(null);
@@ -19,7 +20,7 @@ function IncidentIntro() {
     if (!enabled || !fontsReady) return;
     const split = splitText(ref.current, 'words', {
       mask: false,
-      onSplit: instance => gsap.from(instance.words, { color: 'var(--c-text-3)', stagger: .06,
+      onSplit: instance => gsap.from(instance.words, { color: 'var(--quiet)', stagger: .06,
         scrollTrigger: { trigger: ref.current, start: 'top 75%', end: 'center 45%', scrub: true } }),
     });
     return () => split.revert();
@@ -29,66 +30,85 @@ function IncidentIntro() {
 
 export default function Incident({ route }) {
   const [index, setIndex] = useState(0);
-  const trigger = useRef(null);
+  const steps = useRef([]);
+  const ticks = useRef([]);
   const wanted = incidentSteps.findIndex(step => route === '/incident/' + step[0]);
   const enabled = useAnimations();
+  const fontsReady = useTypographyReady();
+
   useEffect(() => {
-    if (wanted < 0) return;
-    setIndex(wanted);
+    if (!enabled) return;
+    const observer = new IntersectionObserver(entries => {
+      const active = entries.find(entry => entry.isIntersecting);
+      if (active) setIndex(steps.current.indexOf(active.target));
+    }, { rootMargin: '-39% 0px -43% 0px' });
+    steps.current.forEach(step => observer.observe(step));
+    return () => observer.disconnect();
+  }, [enabled]);
+
+  useEffect(() => {
+    if (wanted < 0 || !fontsReady) return;
     const frame = requestAnimationFrame(() => {
-      const pin = trigger.current;
-      if (pin) {
-        scrollToPosition(pin.start + (pin.end - pin.start) * wanted / 7, false);
-      } else {
-        const step = document.getElementById('step-' + incidentSteps[wanted][0]);
-        step?.focus({ preventScroll: true });
-        step?.scrollIntoView({ behavior: 'instant' });
-      }
+      const step = steps.current[wanted];
+      step.focus({ preventScroll: true });
+      step.scrollIntoView({ behavior: 'instant' });
+      setIndex(wanted);
     });
     return () => cancelAnimationFrame(frame);
-  }, [wanted, enabled]);
+  }, [wanted, fontsReady]);
 
   function choose(next) {
+    const step = steps.current[next];
+    const margin = parseFloat(getComputedStyle(step).scrollMarginTop) || 0;
+    scrollToPosition(step.getBoundingClientRect().top + window.scrollY - margin, enabled);
     setIndex(next);
-    const pin = trigger.current;
-    if (pin) scrollToPosition(pin.start + (pin.end - pin.start) * next / 7, false);
   }
-  const [id, title, evidence, explanation] = incidentSteps[index];
-  const agent = agents.find(item => item.id === id);
 
-  return <section id="incident" className="section wrap incident" tabIndex={-1} data-light="30 50 .65" data-thread-anchor>
-    <MaskReveal>One attack rarely stays in one place.</MaskReveal>
-    <IncidentIntro />
-    <p className="eyebrow">Illustrative scenario. Nothing here is scanner output.</p>
-    <SectionLink className="feature-link" section="agents">Skip story</SectionLink>
-    {enabled && <PinnedSection className="incident-pin" distance={incidentDistance} triggerRef={trigger}
-      onProgress={progress => setIndex(Math.round(progress * 7))}>
-      <div className="incident-stage">
-        <div key={id}>
-          <DecryptedText className="eyebrow">{agent.name}</DecryptedText>
-          <MaskReveal as="h3" variant="chars" immediate>{title}</MaskReveal>
-          <p>{explanation}</p>
+  const [id, , evidence] = incidentSteps[index];
+  const agent = names.get(id);
+  return <section id="incident" className="section wrap incident" tabIndex={-1} data-light="30 50 .28" data-thread-anchor>
+    <header className="section-heading incident-intro">
+      <div><p className="eyebrow">Illustrative incident</p><MaskReveal>One attack rarely stays in one place.</MaskReveal></div>
+      <div><IncidentIntro /><p className="incident-note">This example contains no scanner output.</p>
+        <SectionLink className="feature-link" section="agents">Skip story</SectionLink></div>
+    </header>
+    <div className="incident-layout">
+      <ol className="incident-story">
+        {incidentSteps.map(([stepId, title, artifact, explanation], step) => (
+          <li key={stepId} ref={element => { steps.current[step] = element; }} id={'step-' + stepId}
+            tabIndex={-1} data-current={step === index || undefined}>
+            <span className="incident-step-number" aria-hidden="true">{String(step + 1).padStart(2, '0')}</span>
+            <div><p className="eyebrow">{names.get(stepId).name}</p>
+              <MaskReveal as="h3" variant="lines">{title}</MaskReveal>
+              <p>{explanation}</p><code>{artifact}</code>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {enabled && <aside className="incident-sticky" aria-label="Incident scene navigation">
+        <div className="incident-visual" aria-hidden="true">
+          <AnimatePresence initial={false}>
+            <motion.div key={id} className="incident-plate"
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: .24 }}>
+              <DecryptedText className="eyebrow">{agent.name}</DecryptedText>
+              <AgentSigil agent={agent} animate /><code>{evidence}</code>
+            </motion.div>
+          </AnimatePresence>
         </div>
-        <div key={'lens-' + id} className="glass lens incident-evidence" {...responsiveSurface}>
-          <AgentSigil agent={agent} animate /><code>{evidence}</code>
+        <div className="incident-ticks" role="group" aria-label="Incident steps">
+          {incidentSteps.map(([stepId, label], step) => (
+            <button key={stepId} type="button" ref={element => { ticks.current[step] = element; }}
+              aria-label={label} aria-current={step === index ? 'step' : undefined} onClick={() => choose(step)}
+              onKeyDown={event => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                const next = (step + (event.key === 'ArrowRight' ? 1 : incidentSteps.length - 1)) % incidentSteps.length;
+                ticks.current[next].focus({ preventScroll: true });
+                choose(next);
+              }}>{String(step + 1).padStart(2, '0')}</button>
+          ))}
         </div>
-      </div>
-      <div className="incident-ticks" role="group" aria-label="Incident steps">
-        {incidentSteps.map(([key, label], step) => <button key={key} type="button" aria-label={label} aria-pressed={step === index}
-          onClick={() => choose(step)} onKeyDown={event => {
-            if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-            event.preventDefault();
-            const next = (step + (event.key === 'ArrowRight' ? 1 : 7)) % 8;
-            choose(next);
-            event.currentTarget.parentElement.children[next].focus({ preventScroll: true });
-          }}><span aria-hidden="true">{String(step + 1).padStart(2, '0')}</span></button>)}
-      </div>
-    </PinnedSection>}
-    <ol className="incident-static">
-      {incidentSteps.map(([stepId, stepTitle, artifact, summary]) => <li key={stepId} id={'step-' + stepId} tabIndex={-1}>
-        <p className="eyebrow">{agents.find(item => item.id === stepId).name}</p>
-        <h3>{stepTitle}</h3><code>{artifact}</code><p>{summary}</p>
-      </li>)}
-    </ol>
+      </aside>}
+    </div>
   </section>;
 }

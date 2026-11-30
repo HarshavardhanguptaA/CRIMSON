@@ -2,14 +2,14 @@ import { useEffect } from 'react';
 import { flushSync } from 'react-dom';
 import { reducedMotion } from '../hooks/useReducedMotion';
 
-export function usePageTransition({ currentRoute, readRoute, pageFor, updateRoute, motionPaused }) {
+export function usePageTransition({ currentRoute, readRoute, pageFor, updateRoute }) {
   useEffect(() => {
     let transition;
     function update() {
       const next = readRoute();
       transition?.skipTransition();
       if (pageFor(currentRoute.current) !== pageFor(next) && document.startViewTransition
-        && !motionPaused.current && !reducedMotion()) {
+        && !reducedMotion()) {
         transition = document.startViewTransition(() => flushSync(() => updateRoute(readRoute())));
         // A skipped transition may reject ready when a second navigation supersedes it.
         transition.ready.catch(() => {});
@@ -22,5 +22,5 @@ export function usePageTransition({ currentRoute, readRoute, pageFor, updateRout
       transition?.skipTransition();
       window.removeEventListener('hashchange', update);
     };
-  }, [currentRoute, readRoute, pageFor, updateRoute, motionPaused]);
+  }, [currentRoute, readRoute, pageFor, updateRoute]);
 }

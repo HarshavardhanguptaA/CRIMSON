@@ -27,6 +27,7 @@ export function GlobalBackground({ route }) {
       layer.style.setProperty('--ambient-x', (light[0] - 50) + 'vw');
       layer.style.setProperty('--ambient-y', (light[1] - 50) + 'vh');
       layer.style.setProperty('--ambient-strength', light[2]);
+      layer.style.setProperty('--ambient-scroll', route === '/' && enabled ? scrollY + 'px' : '0px');
     }
     function schedule() { frame ??= requestAnimationFrame(draw); }
     function measure() {

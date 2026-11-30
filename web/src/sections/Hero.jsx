@@ -1,17 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { BlurText, CursorGlow, DropText, GlitchText, MagneticButton, responsiveSurface, useHeroTimeline } from '../animations';
+import { GlassReflection } from '../animations/interactions/GlassReflection';
 import { useAnimations } from '../animations/core/motion.config';
 import { agents } from '../data/agents';
 import { AgentSigil, StatusMark } from '../components/AgentSigil';
+import { Icon } from '../components/BrandArt';
+import { Selection, SelectionOption } from '../components/Selection';
 import { SectionLink } from '../routing';
 import { LionStage } from './LionStage';
 
 function orbitPoint(index) {
   const angle = index * Math.PI / 4 - Math.PI * .375;
-  return [50 + 43 * Math.cos(angle), 46 + 38 * Math.sin(angle)];
+  return [50 + 41 * Math.cos(angle), 45 + 35 * Math.sin(angle)];
 }
 
-export default function Hero({ paused, toggleMotion, systemReduced }) {
+export default function Hero() {
   const scope = useRef(null);
   const [selected, setSelected] = useState(0);
   const [touched, setTouched] = useState(false);
@@ -29,7 +32,7 @@ export default function Hero({ paused, toggleMotion, systemReduced }) {
     if (!enabled || touched || !visible) return;
     const timer = setInterval(() => {
       if (!document.hidden) setSelected(value => (value + 1) % agents.length);
-    }, 4000);
+    }, 4600);
     return () => clearInterval(timer);
   }, [enabled, touched, visible]);
 
@@ -37,25 +40,26 @@ export default function Hero({ paused, toggleMotion, systemReduced }) {
     setTouched(true);
     setSelected(index);
   }
+
   return (
-    <section className="hero" ref={scope} data-light="72 34 1" data-thread-anchor>
+    <section className="hero" ref={scope} data-light="75 33 1" data-thread-anchor>
       <div className="hero-layout wrap">
         <div className="hero-copy">
-          <p className="eyebrow hero-kicker"><span className="signal" aria-hidden="true" />A modular multi-agent cybersecurity platform</p>
+          <p className="eyebrow hero-kicker">Multi-agent cybersecurity</p>
           <CursorGlow><DropText lines={['Eight agents.', 'One pride.']} /></CursorGlow>
-          <BlurText className="lead">CRIMSON is a security platform being built around eight specialist agents for code, contracts, web applications, networks, credentials, dependencies, phishing and threat intelligence. CodeFence is the first in development. No live analysis is available yet.</BlurText>
+          <BlurText className="lead">CRIMSON is building eight specialist agents. Each has a defined security scope, from reviewing source code and smart contracts to investigating network activity.</BlurText>
           <div className="actions">
             <MagneticButton as={SectionLink} className="button primary" section="agents">Meet the agents</MagneticButton>
-            <SectionLink className="button secondary" section="incident">Follow an incident</SectionLink>
+            <SectionLink className="feature-link" section="incident">Follow an incident <Icon name="chevron" /></SectionLink>
           </div>
         </div>
         <div className="hero-visual">
-          <LionStage paused={paused} />
+          <LionStage paused={!enabled} />
           <div className="hero-nodes" role="group" aria-label="Explore agent scopes">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               {agents.map((item, index) => {
                 const [x, y] = orbitPoint(index);
-                const path = 'M50 48 L' + x + ' ' + y;
+                const path = 'M50 45 L' + x + ' ' + y;
                 return <g key={item.id} data-active={selected === index || undefined}><path d={path} /><path className="circuit-current" d={path} pathLength="100" /></g>;
               })}
             </svg>
@@ -64,28 +68,27 @@ export default function Hero({ paused, toggleMotion, systemReduced }) {
               return <button key={item.id} type="button" style={{ left: x + '%', top: y + '%' }} aria-label={item.name}
                 aria-pressed={selected === index} onFocus={() => select(index)} onClick={() => select(index)} onPointerEnter={event => {
                   if (event.pointerType === 'mouse') select(index);
-                }}><AgentSigil agent={item} /><StatusMark agent={item} /></button>;
+                }}><AgentSigil agent={item} /></button>;
             })}
           </div>
           <div className="hero-preview" {...responsiveSurface}>
             <div className="preview-frame" aria-hidden="true" />
-            <div className="product-preview glass spotlight">
-              <div className="preview-bar"><span>{agent.name}</span><GlitchText>Agent scope</GlitchText></div>
-              <p>{agent.domain}<StatusMark agent={agent} label /></p>
+            <div className="product-preview lens">
+              <GlassReflection />
+              <GlitchText>Agent scope</GlitchText>
+              <div className="readout-main"><strong>{agent.name}</strong><StatusMark agent={agent} label /></div>
+              <p>{agent.domain}</p>
             </div>
           </div>
-          {!systemReduced && <button type="button" className="stage-pause button secondary"
-            aria-label={paused ? 'Resume ambient motion' : 'Pause ambient motion'} onClick={toggleMotion}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" strokeWidth="1.5"><path d={paused ? 'M8 5l11 7-11 7z' : 'M9 5v14m6-14v14'} /></svg>
-          </button>}
         </div>
       </div>
       <div className="hero-rail wrap">
-        <ul className="hero-proof agent-dock" aria-label="Agent dock">
-          {agents.map((item, index) => <li key={item.id}><button type="button" aria-pressed={index === selected}
-            onClick={() => select(index)} onFocus={() => select(index)}><AgentSigil agent={item} /><span>{item.name}</span><StatusMark agent={item} /></button></li>)}
-        </ul>
-        <p className="status-legend"><StatusMark agent={agents[0]} label /><StatusMark agent={agents[1]} label /></p>
+        <Selection as="ul" className="hero-proof agent-dock" aria-label="Agent dock">
+          {agents.map((item, index) => <li key={item.id}><SelectionOption type="button"
+            active={index === selected} aria-pressed={index === selected} onClick={() => select(index)} onFocus={() => select(index)}>
+            {item.name}
+          </SelectionOption></li>)}
+        </Selection>
       </div>
     </section>
   );

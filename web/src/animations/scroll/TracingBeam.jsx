@@ -18,9 +18,9 @@ export function TracingBeam({ children }) {
         <defs>
           <motion.linearGradient id={gradient} gradientUnits="objectBoundingBox" x1="0%" x2="0%"
             y1={enabled ? y1 : '0%'} y2={enabled ? y2 : '100%'}>
-            <stop offset="0" stopColor="#cf0f47" stopOpacity="0" />
-            <stop offset=".52" stopColor="#ff829f" />
-            <stop offset="1" stopColor="#ff0b55" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--primary)" stopOpacity="0" />
+            <stop offset=".52" stopColor="var(--accent)" />
+            <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
           </motion.linearGradient>
         </defs>
         <path d="M5 0v67l16 25v69L5 184v76" />

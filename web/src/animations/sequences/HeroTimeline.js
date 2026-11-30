@@ -23,7 +23,7 @@ export function useHeroTimeline(scope) {
       .from('[data-hero-copy]', { y: 18, opacity: 0, filter: 'blur(3px)', duration: 0.48, clearProps: 'filter,opacity,transform' }, 0.54)
       .from('.hero-copy .actions > *', { y: 18, clipPath: 'inset(0 0 100% 0)', duration: 0.48, stagger: timing.stagger }, 0.68)
       .from('.hero-preview', { x: 22, scale: 0.97, clipPath: 'inset(0 0 100% 0 round 12px)', duration: 0.82, clearProps: 'clipPath,transform' }, 0.38)
-      .from('.hero-proof li', { y: 12, opacity: 0, duration: 0.36, stagger: timing.stagger }, 0.88);
+      .from('.hero-proof li', { y: 12, opacity: 0, duration: 0.36, stagger: timing.stagger, clearProps: 'opacity,transform' }, 0.88);
     const refresh = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => {
       cancelAnimationFrame(refresh);

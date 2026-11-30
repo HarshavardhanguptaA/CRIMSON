@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { MagneticButton, responsiveSurface, ScrollText, scrollToPosition, reducedMotion } from '../animations';
-import { GlassSelection, GlassOption } from './GlassSelection';
+import { responsiveSurface, ScrollText, scrollToPosition, reducedMotion } from '../animations';
+import { Selection, SelectionOption } from './Selection';
 import { Icon, lionIcon } from './BrandArt';
 import { agents } from '../data/agents';
 import { pageFor, SectionLink, sectionFor } from '../routing';
@@ -11,7 +11,7 @@ function Brand() {
   return <a className="brand" href="#/" onClick={event => {
     if (window.location.hash !== '#/' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    scrollToPosition(0, !reducedMotion() && !event.currentTarget.closest('[data-motion="paused"]'));
+    scrollToPosition(0, !reducedMotion());
   }}><img src={lionIcon} alt="" width="34" height="34" /><span className="wordmark">CRIMSON</span></a>;
 }
 
@@ -46,20 +46,20 @@ export function Header({ route }) {
 
   const current = landing ? section || sectionFor(route) : null;
   return (
-    <header className="site-nav wrap glass" data-raised={raised || undefined}>
+    <header className="site-nav" data-raised={raised || undefined}>
       <Brand />
-      <GlassSelection as="nav" aria-label="Main navigation" onPointerLeave={() => setHovered(null)} onBlur={event => {
+      <Selection as="nav" aria-label="Main navigation" onPointerLeave={() => setHovered(null)} onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget)) setHovered(null);
       }}>
-        {links.map(([id, label]) => <GlassOption key={id} as={SectionLink} section={id}
+        {links.map(([id, label]) => <SelectionOption key={id} as={SectionLink} section={id}
           onPointerEnter={() => setHovered(id)} onFocus={() => setHovered(id)}
-          active={(hovered || current) === id} aria-current={current === id ? 'location' : undefined}>{label}</GlassOption>)}
-      </GlassSelection>
-      <MagneticButton className="button secondary nav-action" href="#/workspace" aria-current={route === '/workspace' ? 'page' : undefined}>Workspace</MagneticButton>
-      <button className="menu-trigger button secondary" ref={trigger} aria-haspopup="dialog" onClick={() => sheet.current.showModal()}>Menu</button>
+          active={(hovered || current) === id} aria-current={current === id ? 'location' : undefined}>{label}</SelectionOption>)}
+      </Selection>
+      <a className="nav-action" href="#/workspace" aria-current={route === '/workspace' ? 'page' : undefined}>Workspace <Icon name="chevron" /></a>
+      <button className="menu-trigger" ref={trigger} aria-haspopup="dialog" onClick={() => sheet.current.showModal()}>Menu</button>
       <dialog id="navigation-sheet" className="mobile-sheet" ref={sheet}
         aria-label="Site navigation" onClose={() => trigger.current.focus({ preventScroll: true })}>
-        <div className="sheet-top"><Brand /><button className="button secondary" onClick={() => sheet.current.close()}>Close</button></div>
+        <div className="sheet-top"><Brand /><button onClick={() => sheet.current.close()}>Close</button></div>
         {links.map(([id, label]) => <SectionLink key={id} section={id} onClick={() => sheet.current.close()}>{label}</SectionLink>)}
         <a href="#/workspace" onClick={() => sheet.current.close()}>Workspace</a>
       </dialog>
@@ -67,21 +67,21 @@ export function Header({ route }) {
   );
 }
 
-export function Footer({ paused, systemReduced, toggleMotion }) {
+export function Footer() {
   return (
-    <footer className="site-footer wrap" data-light="50 100 .70" data-thread-anchor>
+    <footer className="site-footer wrap" data-light="55 76 .2" data-thread-anchor>
       <div className="footer-columns">
-        <nav aria-label="Footer navigation">{links.map(([id, label]) => <SectionLink key={id} section={id}>{label}</SectionLink>)}<a href="#/workspace">Workspace</a></nav>
-        <nav aria-label="Agent pages">{agents.map(agent => <a key={agent.id} href={'#/agent/' + agent.id}>{agent.name}</a>)}</nav>
-        <div>
-          <button className="motion-switch" type="button" role="switch" aria-checked={!paused && !systemReduced}
-            disabled={systemReduced} onClick={toggleMotion}><span className="switch-track" aria-hidden="true" />Animations</button>
-          {systemReduced && <p>Reduced motion follows your device settings.</p>}
-          <p>Frontend preview. No agent performs analysis yet.</p>
-        </div>
+        <div className="footer-intro"><Brand /><p>Eight specialist security agents. CodeFence is in development.</p></div>
+        <nav aria-label="Footer navigation"><span className="footer-title">Explore</span>
+          {links.map(([id, label]) => <SectionLink key={id} section={id}>{label}</SectionLink>)}
+          <a href="#/workspace">Workspace</a>
+        </nav>
+        <nav aria-label="Agent pages"><span className="footer-title">Agents</span>
+          {agents.map(agent => <a key={agent.id} href={'#/agent/' + agent.id}>{agent.name}</a>)}
+        </nav>
       </div>
       <ScrollText><a className="footer-wordmark" href="#/" {...responsiveSurface}>CRIMSON</a></ScrollText>
-      <img src={lionIcon} alt="" width="40" height="40" data-thread-end />
+      <div className="footer-end"><span>Frontend preview</span><img src={lionIcon} alt="" width="30" height="30" data-thread-end /></div>
     </footer>
   );
 }

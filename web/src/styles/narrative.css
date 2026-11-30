@@ -1,0 +1,126 @@
+.incident code { display: block; color: var(--text); font: .82rem/1.6 var(--mono); overflow-wrap: anywhere; }
+.incident-ticks { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--s-1); }
+.incident-ticks button { min-height: var(--hit); background: transparent; color: var(--muted); font: var(--size-meta)/1 var(--mono); }
+.route-section { text-align: center; }
+.route-section header { margin-bottom: var(--s-6); }
+.route-map { position: relative; display: grid; justify-items: center; }
+.route-map .network-branches { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.route-map .network-branches path { vector-effect: non-scaling-stroke; }
+.route-map .network-agents { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; position: relative; }
+.route-map .network-node { position: relative; z-index: 1; align-items: center; justify-content: center; }
+.route-map .network-agents .network-node { width: 100%; justify-self: stretch; }
+.route-stem { display: block; width: 1px; margin-inline: auto; background: linear-gradient(transparent, rgb(var(--rgb-accent) / .48), transparent); }
+.route-section .tracing-beam { max-width: 720px; text-align: left; margin-inline: auto; }
+.finding-record dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2) var(--s-4); }
+.finding-record dl > div { border-top: 1px solid var(--line); }
+.roadmap .build-phases { list-style: none; padding: 0; }
+.roadmap .build-phases p { color: var(--muted); }
+.threshold { text-align: center; }
+.threshold .lead { margin: var(--s-3) auto var(--s-5); }
+.workspace-window { width: min(100%, 820px); margin: var(--s-7) auto 0; perspective: 1100px; text-align: left; }
+.threshold-frame { padding-inline: var(--s-3); }
+@media (max-width: 519px) { .finding-record dl { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+.drop-line { clip-path: inset(0 -.12em -.25em); }
+.incident-intro { align-items: end; gap: var(--grid-gap); margin-bottom: var(--s-7); }
+.incident-intro > div:first-child { max-width: 690px; }
+.incident-intro h2, .roadmap h2 { margin-top: var(--s-3); }
+.incident-intro .lead { max-width: 40ch; margin-top: var(--s-3); }
+.incident-note { color: var(--quiet); font-size: var(--size-small); margin-top: var(--s-3); }
+.incident-intro .feature-link { display: inline-flex; align-items: center; min-height: var(--hit); }
+.incident-layout { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: clamp(var(--s-6), 7vw, var(--s-10)); }
+.incident-story { margin: 0; padding: 0; list-style: none; }
+.incident-story li {
+  position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: var(--s-2);
+  min-height: clamp(188px, 32vh, 288px); align-content: center; padding-block: var(--s-5);
+  border-top: 1px solid var(--line); scroll-margin-top: max(26vh, var(--anchor-offset));
+}
+.incident-story li:last-child { border-bottom: 1px solid var(--line); }
+.incident-step-number { margin-top: .15em; color: var(--quiet); font: .84rem/1.3 var(--mono); }
+.incident-story li[data-current] .incident-step-number { color: var(--accent); }
+.incident-story h3 { margin: var(--s-2) 0 var(--s-3); }
+.incident-story li p:not(.eyebrow) { color: var(--muted); max-width: 47ch; }
+.incident-story li code { display: none; padding-top: var(--s-3); }
+.incident-sticky { position: sticky; top: max(var(--anchor-offset), 17vh); align-self: start; }
+.incident-visual {
+  position: relative; display: grid; min-height: min(48vh, 440px); isolation: isolate;
+  background: radial-gradient(ellipse at center, rgb(var(--rgb-light) / .19), transparent 69%);
+  border-block: 1px solid var(--line);
+}
+.incident-visual::before, .incident-visual::after { content: ''; position: absolute; pointer-events: none; }
+.incident-visual::before { inset: 12% 8%; border: 1px solid var(--line-faint); transform: skewY(-6deg); }
+.incident-visual::after {
+  inset: 0; background: repeating-linear-gradient(0deg, transparent 0 30px, var(--line-faint) 31px 32px);
+  mask-image: radial-gradient(ellipse at center, #000 18%, transparent 73%);
+}
+.incident-plate { grid-area: 1/1; display: grid; justify-items: center; align-content: center; gap: var(--s-4); min-width: 0; text-align: center; padding: var(--s-4); }
+.incident-plate .agent-sigil { width: min(43%, 180px); max-width: none; }
+.incident-plate code { max-width: 40ch; }
+.incident .incident-ticks { margin-top: var(--s-2); }
+.incident .incident-ticks button { border: 0; position: relative; cursor: pointer; }
+.incident .incident-ticks button::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--line-strong); transition: background-color var(--t-base); }
+.incident .incident-ticks button:is(:hover, [aria-current]) { color: var(--text); }
+.incident .incident-ticks button:is(:hover, [aria-current])::before { background: var(--accent); }
+.incident .incident-ticks button[aria-current]::before { height: 2px; }
+
+.route-section header .eyebrow { text-transform: none; }
+.route-section .route-map { max-width: var(--w-content); margin-inline: auto; }
+.route-section .route-stem { height: 25px; }
+.route-section .network-node {
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  color: var(--muted); min-height: var(--hit); font: var(--font-medium) var(--size-small)/1.3 var(--font-sans);
+  padding: var(--s-2) var(--s-1); display: inline-flex; flex-direction: column;
+}
+.route-section .route-gateway { flex-direction: row; gap: var(--s-3); color: var(--text); border-block: 1px solid var(--line-strong); padding-inline: var(--s-4); }
+.route-section .network-agents { gap: var(--s-2); margin-top: 57px; }
+.route-section .network-agents .network-node { padding: var(--s-2) 0; }
+.route-section .network-node:hover, .route-section .network-node:focus-visible { color: var(--text); box-shadow: none; }
+.network-agents .network-node::before { content: ''; width: 6px; height: 6px; position: absolute; top: -3px; border: 1px solid var(--accent); border-radius: 50%; background: var(--foundation); }
+.network-agents .network-node:is(:hover, :focus-visible)::before { background: var(--accent); }
+.route-section .network-agents .agent-sigil { width: 26px; }
+.route-section .route-map .network-branches { stroke: var(--line); }
+.route-section .network-trace { stroke: rgb(var(--rgb-accent) / .48); }
+.route-section .branch-signal { stroke: var(--accent); }
+.finding-record {
+  padding: var(--s-5) 0; border-radius: 0; border-block: 1px solid var(--line);
+  background: transparent; box-shadow: none;
+}
+.finding-record h3 { margin: var(--s-2) 0 var(--s-4); font-size: var(--size-title); }
+.finding-record dl { margin: 0; }
+.finding-record dl > div { padding: var(--s-2) 0; display: flex; justify-content: space-between; gap: var(--s-2); font-size: var(--size-small); color: var(--muted); }
+.finding-record dd { margin: 0; color: var(--quiet); }
+.route-section > a.network-node { flex-direction: row; gap: var(--s-1); color: var(--text); }
+.route-section > a .architecture-arrow { width: 14px; color: var(--accent); }
+
+.roadmap { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: var(--grid-gap); }
+.roadmap .build-phases { margin: 0; border-left: 1px solid var(--line-strong); }
+.roadmap .build-phases li {
+  position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s-4);
+  padding: 0 0 var(--s-6) var(--s-5); border: 0;
+}
+.roadmap .build-phases li:last-child { padding-bottom: 0; }
+.roadmap .build-phases li::before { content: ''; position: absolute; top: 7px; left: -4px; width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; background: var(--foundation); }
+.roadmap .build-phases li:first-child::before { background: var(--accent); }
+.roadmap .build-phases h3 { font-size: clamp(1.15rem, 2vw, 1.65rem); line-height: 1.2; margin: 0 0 var(--s-2); }
+.roadmap .phase-label { color: var(--accent); font: .82rem/1 var(--mono); }
+
+@media (max-width: 1049px) {
+  .route-section .network-agents { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--s-5); }
+}
+@media (max-width: 799px) {
+  .incident-layout, .roadmap { grid-template-columns: 1fr; }
+  .incident-sticky { display: none; }
+  .incident-story li { min-height: 0; align-content: start; scroll-margin-top: var(--anchor-offset); }
+  .incident-story li code { display: block; }
+  .roadmap .build-phases { margin-left: var(--s-1); }
+}
+@media (max-width: 519px) {
+  .route-section .network-agents { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .route-section .network-agents .network-node { font-size: .8rem; }
+  .roadmap .build-phases li { grid-template-columns: 50px minmax(0, 1fr); gap: var(--s-2); padding-left: var(--s-3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .incident-layout { grid-template-columns: 1fr; }
+  .incident-story li { min-height: 0; }
+  .incident-story li code { display: block; }
+}

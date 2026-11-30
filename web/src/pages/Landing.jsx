@@ -8,11 +8,11 @@ import FieldNotes from '../sections/FieldNotes';
 import BuildStatus from '../sections/BuildStatus';
 import Threshold from '../sections/Threshold';
 
-export default function Landing({ route, paused, systemReduced, toggleMotion }) {
+export default function Landing({ route }) {
   return <main id="main" className="landing" tabIndex={-1}>
     <LightTrails />
     <ScrollProgress />
-    <Hero paused={paused} systemReduced={systemReduced} toggleMotion={toggleMotion} />
+    <Hero />
     <Incident route={route} />
     <Roster route={route} />
     <Route />

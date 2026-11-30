@@ -1,5 +1,5 @@
 export { AnimationContext } from './core/motion.config';
-export { SmoothScroll, scrollToPosition } from './core/SmoothScroll';
+export { scrollToPosition } from './core/SmoothScroll';
 export { useReducedMotion, reducedMotion } from './hooks/useReducedMotion';
 export { AsciiScene } from './backgrounds/AsciiScene';
 export { GlobalBackground } from './backgrounds/GlobalBackground';
@@ -18,8 +18,6 @@ export { BorderBeam } from './interactions/BorderBeam';
 export { ScrollProgress } from './scroll/ScrollProgress';
 export { ScrollReveal } from './scroll/ScrollReveal';
 export { TracingBeam } from './scroll/TracingBeam';
-export { PinnedSection } from './scroll/PinnedSection';
-export { HorizontalScroll } from './scroll/HorizontalScroll';
 export { useHeroTimeline } from './sequences/HeroTimeline';
 export { useArchitectureTimeline } from './sequences/ArchitectureTimeline';
 export { usePageTransition } from './transitions/PageTransition';

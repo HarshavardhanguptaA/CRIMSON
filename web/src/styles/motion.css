@@ -1,0 +1,100 @@
+.aurora-parallax { position: absolute; }
+.crimson-aurora, .hero-ambient, .section-blend { position: absolute; inset: 0; }
+.crimson-aurora { animation: aurora-drift 25s var(--e-standard) infinite alternate; }
+.hero-ambient { animation: ambient-drift 17s var(--e-standard) infinite alternate; }
+.ambient-light-position {
+  position: absolute;
+}
+@keyframes aurora-drift { to { transform: translate3d(-5%, -3%, 0) scale(1.09) rotate(-3deg); } }
+@keyframes ambient-drift { to { transform: translate3d(-4%, 2%, 0) scale(1.08); } }
+
+.page-trails { position: absolute; inset: 0; z-index: var(--z-thread); width: 100%; height: 100%; pointer-events: none; mask-image: linear-gradient(transparent, #000 12%, #000 96%, transparent); }
+.page-trails path { vector-effect: non-scaling-stroke; stroke: rgb(var(--rgb-accent) / .13); stroke-width: 1; }
+.page-trails .journey-trace { stroke: rgb(var(--rgb-accent) / .44); stroke-dasharray: 1; }
+.thread-node { fill: var(--light-crimson); }
+.reading-progress { position: fixed; inset: 0 0 auto; z-index: var(--z-progress); height: 2px; pointer-events: none; transform-origin: left; background: var(--accent); }
+.section-transition { position: relative; }
+.curtain-edge { position: absolute; width: 38%; height: 1px; right: 10%; z-index: 1; background: linear-gradient(90deg, transparent, rgb(var(--rgb-accent) / .65), transparent); pointer-events: none; }
+
+.lion-stage { position: relative; display: grid; place-items: center; isolation: isolate; min-width: 0; width: 100%; perspective: 900px; }
+.lion-stage::before { content: ''; position: absolute; z-index: -1; inset: -12%; translate: 0 var(--depth-y, 0px); pointer-events: none; }
+.hero-ascii, .stage-circuits, .stage-orbits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-ascii { z-index: 1; mask-image: radial-gradient(ellipse at 50% 46%, #000 35%, #000b 58%, transparent 79%); }
+.stage-orbits { translate: 0 calc(var(--depth-y, 0px) * .63); }
+.stage-orbits i {
+  position: absolute; inset: 8% 4% 10%; border-radius: 50%; rotate: -28deg;
+  background: conic-gradient(from 140deg, transparent 0deg, var(--light-crimson) 64deg, rgb(var(--rgb-accent) / .65) 90deg, transparent 119deg, transparent 210deg, var(--light-crimson) 247deg, transparent 304deg);
+  mask-image: radial-gradient(ellipse, transparent 53%, #000 66%, transparent 73%);
+  animation: orbit-drift 15s var(--e-standard) infinite alternate;
+  opacity: .7;
+}
+.stage-orbits i:nth-child(2) { inset: 16% -1% 13%; rotate: 19deg; opacity: .38; animation-duration: 19s; animation-direction: alternate-reverse; }
+.stage-orbits i:nth-child(3) { inset: 0 17% 22%; rotate: 58deg; opacity: .31; animation-duration: 23s; }
+.stage-circuits { z-index: 2; translate: calc(var(--view-x, 0px) * -.4) calc(var(--view-y, 0px) * -.4 + var(--depth-y, 0px) * .78); stroke: rgb(var(--rgb-accent) / .29); stroke-width: 1; }
+.stage-circuits path { vector-effect: non-scaling-stroke; }
+.circuit-current, .plate-current { stroke: rgb(var(--rgb-accent) / .85); stroke-dasharray: 3 97; animation: current 8s linear infinite; }
+.circuit-ports { fill: rgb(var(--rgb-accent) / .52); }
+.circuit-plate { stroke: rgb(var(--rgb-accent) / .47); }
+.plate-current { stroke: var(--text); stroke-dasharray: 10 90; animation-duration: 5.4s; }
+.lion-position { position: relative; z-index: 3; margin-top: -13%; translate: var(--view-x, 0px) calc(var(--view-y, 0px) + var(--depth-y, 0px) * .32); transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); pointer-events: none; }
+.lion-emblem { position: relative; animation: emblem-float 6.5s var(--e-standard) infinite; filter: drop-shadow(0 0 18px rgb(var(--rgb-accent) / .32)); }
+.lion-emblem img { width: 100%; height: auto; }
+.lion-reflection { position: absolute; inset: 0; mask-image: url('/cyber-lion-symbol.png'); mask-mode: alpha; mask-size: 100% 100%; background: linear-gradient(117deg, transparent 36%, rgb(var(--rgb-accent) / .26) 46%, rgb(var(--rgb-text) / .52) 50%, transparent 57%) 0 0 / 240% 100%; animation: emblem-sheen 9s var(--e-standard) infinite; mix-blend-mode: screen; }
+.hero[data-scene-visible="false"] :is(.stage-orbits i, .circuit-current, .plate-current, .lion-emblem, .lion-reflection) { animation-play-state: paused; }
+@keyframes orbit-drift { to { transform: rotate(37deg) scale(1.09); } }
+@keyframes current { to { stroke-dashoffset: -100; } }
+@keyframes emblem-float { 50% { transform: translateY(-10px) rotate(-1deg); } }
+@keyframes emblem-sheen { 45%, 100% { background-position: 100% 0; } }
+
+.magnetic { position: relative; isolation: isolate; transition: translate var(--t-base) var(--e-out), background-color var(--t-fast) var(--e-out); }
+.magnetic > span { z-index: 1; position: relative; pointer-events: none; }
+.magnetic.primary::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(112deg, transparent 34%, rgb(var(--rgb-text) / .095) 54%, transparent 69%) 0 0 / 220% 100%;
+  animation: button-light 8s var(--e-standard) infinite alternate;
+}
+@keyframes button-light { to { background-position: 100% 0; } }
+
+.glass-reflection, .border-beam { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
+.glass-reflection { opacity: var(--edge-intensity, 0); background: radial-gradient(220px circle at var(--light-x, 65%) var(--light-y, 0%), rgb(var(--rgb-accent) / .27), transparent 72%); transition: opacity var(--t-fast) var(--e-out); }
+:is(.hero-preview, .roster-lens, .page-sigil):hover .glass-reflection { --edge-intensity: .52; }
+.border-beam { z-index: var(--z-raised); padding: 1px; overflow: hidden; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.border-beam-light { position: absolute; width: 100px; aspect-ratio: 1; offset-path: rect(0 auto auto 0 round 10px); background: radial-gradient(circle, rgb(var(--rgb-accent) / .68), transparent 65%); }
+.agent-sigil[data-draw] path { stroke-dasharray: 1; animation: sigil-trace 1s var(--e-out) both; }
+.roster-emblem .agent-sigil { transition: scale var(--t-slow) var(--e-out), rotate var(--t-slow) var(--e-out); }
+.roster-lens:hover .roster-emblem .agent-sigil { scale: 1.05; rotate: -3deg; }
+@keyframes sigil-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.network-branches .network-trace { stroke-dasharray: 1; stroke-width: 1; }
+.route-map .branch-signal { stroke-dasharray: 5 95; animation: route-signal 4s linear infinite; }
+.route-map g:nth-child(even) .branch-signal { animation-delay: -2s; }
+.route-map g[data-active] .branch-signal { stroke-width: 2; }
+[data-motion-visibility="paused"] .branch-signal { animation-play-state: paused; }
+@keyframes route-signal { to { stroke-dashoffset: -100; } }
+.tracing-beam { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-3); }
+.tracing-beam > svg { position: absolute; inset: 0 auto 0 0; width: 24px; height: 100%; }
+.tracing-beam > :not(svg) { grid-column: 2; }
+.tracing-beam > svg path { vector-effect: non-scaling-stroke; stroke-width: 1; }
+.tracing-beam > svg path:first-of-type { stroke: var(--line-strong); }
+
+.mobile-sheet[open] > a { animation: sheet-entry var(--t-base) var(--e-out) both; animation-delay: calc(var(--menu-index, 0) * 40ms); }
+.mobile-sheet[open] > a:nth-of-type(2) { --menu-index: 1; }
+.mobile-sheet[open] > a:nth-of-type(3) { --menu-index: 2; }
+.mobile-sheet[open] > a:nth-of-type(4) { --menu-index: 3; }
+.mobile-sheet[open] > a:nth-of-type(5) { --menu-index: 4; }
+@keyframes sheet-entry { from { translate: 0 -7px; clip-path: inset(0 0 61% 0); } }
+
+::view-transition { overflow: clip; }
+::view-transition-old(root) { animation: page-out var(--t-base) var(--e-out) both; }
+::view-transition-new(root) { animation: page-in var(--t-slow) var(--e-out) both; }
+@supports not (view-transition-name: root) {
+  .workspace { animation: page-in var(--t-slow) var(--e-out) both; }
+}
+@keyframes page-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes page-in { from { opacity: .72; clip-path: inset(10px 0 0 0); transform: translateY(9px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none !important; transition: none !important; scroll-behavior: auto !important;
+  }
+  .roster-lens:hover .roster-emblem .agent-sigil, .hero-nodes button:hover { scale: none; rotate: none; }
+}

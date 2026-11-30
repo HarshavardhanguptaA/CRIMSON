@@ -8,9 +8,9 @@ const snapshot = () => ready;
 function subscribe(listener) {
   listeners.add(listener);
   loading ??= Promise.allSettled([
-    document.fonts.load('600 1em "Clash Display"'),
-    document.fonts.load('400 1em "General Sans"'),
-    document.fonts.load('400 1em "JetBrains Mono"'),
+    document.fonts.load('600 1em "Geist Variable"'),
+    document.fonts.load('400 1em "Geist Variable"'),
+    document.fonts.load('400 1em "Geist Mono Variable"'),
   ]).then(() => document.fonts.ready).finally(() => {
     ready = true;
     listeners.forEach(notify => notify());
