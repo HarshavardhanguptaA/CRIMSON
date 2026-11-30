@@ -53,12 +53,32 @@ export default function App() {
       : 'CRIMSON — Multi-agent security platform';
     const section = sectionFor(route);
     const previous = previousRoute.current;
-    if (section) {
-      focusSection(section, previous !== route && pageFor(previous) === '/');
-    } else if (previous !== route || !landing) {
-      scrollToPosition(0, false);
-    }
     previousRoute.current = route;
+    if (!section) {
+      if (previous !== route || !landing) scrollToPosition(0, false);
+      return;
+    }
+
+    let cancelled = false;
+    let frame;
+    const smooth = previous !== route && pageFor(previous) === '/';
+    if (route.startsWith('/incident/')) {
+      document.getElementById(section)?.focus({ preventScroll: true });
+      return;
+    }
+    function align() {
+      if (cancelled) return;
+      frame = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        focusSection(section, smooth);
+      });
+    }
+    if (document.fonts?.status === 'loading') document.fonts.ready.then(align);
+    else align();
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+    };
   }, [route, agent, workspace, landing]);
 
   function toggleMotion() {

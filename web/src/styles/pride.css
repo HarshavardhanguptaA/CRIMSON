@@ -1,7 +1,7 @@
 .pride { position: relative; isolation: isolate; background: var(--c-black); min-height: 100svh; display: flow-root; }
 .pride .wrap { width: min(var(--w-wide), calc(100% - 2 * var(--gutter))); }
 .pride .section { padding-block: var(--section-pad); scroll-margin-top: 88px; }
-.pride .section h2 { font-size: clamp(2rem, 1.15rem + 3.4vw, 4.5rem); line-height: 1.03; }
+.pride .section h2 { font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4.5rem); line-height: 1.02; }
 .pride .section > .lead { margin-top: 16px; margin-bottom: 24px; }
 .pride :focus-visible { outline: 0; box-shadow: var(--focus); }
 .pride :focus:not(:focus-visible) { outline: none; }
@@ -178,7 +178,7 @@
 .footer-columns { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: var(--grid-gap); }
 .pride .site-footer nav { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
 .footer-columns p { color: var(--c-text-2); margin-top: 10px; max-width: 32ch; font-size: .88rem; }
-.footer-wordmark { font-family: var(--display); font-weight: 600; font-size: clamp(2.9rem, 14vw, 13rem); display: block; text-align: center; line-height: 1.04; letter-spacing: -.05em; margin-block: 36px 16px; color: var(--c-blush); }
+.footer-wordmark { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.9rem, 14vw, 13rem); display: block; text-align: center; line-height: 1.04; letter-spacing: -.05em; margin-block: 36px 16px; color: var(--c-blush); }
 .pride .site-footer > img { display: block; margin: auto; }
 .motion-switch { min-height: var(--hit); border: 0; display: inline-flex; gap: 9px; align-items: center; background: transparent; }
 .switch-track { width: 31px; height: 18px; border: 1px solid var(--line-active); border-radius: var(--r-round); position: relative; }
@@ -237,7 +237,7 @@
 }
 
 @media (min-width: 900px) and (max-width: 1120px) {
-  .pride .hero h1 { font-size: clamp(2.75rem, 8.35vw, 5.8rem); }
+  .pride .hero h1 { font-size: clamp(2.75rem, 8.02vw, 5.8rem); }
   .pride .agent-dock { overflow-x: auto; scroll-snap-type: x mandatory; }
   .agent-dock li { scroll-snap-align: start; }
 }
@@ -259,3 +259,18 @@
   .mobile-sheet[open] > a { animation: none; }
   .roster-lens [data-sigil] { transition: none; scale: none; rotate: none; }
 }
+.pride .button, .pride .site-nav nav a { font-size: .9375rem; font-weight: 500; letter-spacing: .004em; line-height: 1; }
+.pride .wordmark { font: 600 1.0625rem/1 var(--font-display); letter-spacing: .22em; }
+.pride .workspace h1 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem); font-weight: 600; line-height: .98; letter-spacing: -.018em; word-spacing: .07em; }
+.pride .roster-lens h3 { font-family: var(--font-display); font-size: clamp(1.75rem, 2.9vw, 2.75rem); font-weight: 500; line-height: 1.08; letter-spacing: -.008em; }
+.pride .roster-lens h3 > span { white-space: nowrap; }
+.pride [data-motion-visibility="paused"] :is(.branch-signal, .border-beam) { animation-play-state: paused; }
+@media (max-width: 599px) {
+  .pride .lab .code-scroll pre { font-size: .75rem; }
+}
+.pride .roster-desktop .magic-bento, .pride .directory-list { grid-auto-rows: auto; margin: 0; }
+.pride :is(.roster-row, .directory-row) { align-content: center; }
+.pride .roster-row { min-height: 58px; }
+.pride .roster-row > .agent-sigil { width: 30px; }
+.pride .roster-emblem { opacity: .27; }
+.pride .skip-link { z-index: var(--z-skip); }

@@ -1,3 +1,4 @@
+import { useAnimationVisibility } from '../animations/hooks/useAnimationVisibility';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { MaskReveal, ScrollReveal, TracingBeam, useArchitectureTimeline } from '../animations';
 import { agents } from '../data/agents';
@@ -11,6 +12,7 @@ export default function Route() {
   const map = useRef(null);
   const [paths, setPaths] = useState(() => agents.map(() => ''));
   const [active, setActive] = useState(null);
+  useAnimationVisibility(scope);
   useArchitectureTimeline(scope);
 
   useLayoutEffect(() => {

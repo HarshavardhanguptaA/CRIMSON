@@ -81,7 +81,7 @@ export function Footer({ paused, systemReduced, toggleMotion }) {
         </div>
       </div>
       <ScrollText><a className="footer-wordmark" href="#/" {...responsiveSurface}>CRIMSON</a></ScrollText>
-      <img src={lionIcon} alt="" width="40" height="40" />
+      <img src={lionIcon} alt="" width="40" height="40" data-thread-end />
     </footer>
   );
 }

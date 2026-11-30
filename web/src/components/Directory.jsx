@@ -1,3 +1,4 @@
+import { GlassReflection } from '../animations/interactions/GlassReflection';
 import { AnimatePresence, motion } from 'motion/react';
 import { MagicBento } from '../animations';
 import { useAnimations } from '../animations/core/motion.config';
@@ -9,7 +10,7 @@ export function Directory({ entries, preview = false }) {
   return <MagicBento className="directory-list" itemKey={entries.map(agent => agent.id).join('|')}>
     <AnimatePresence initial={false}>
       {entries.map((agent, index) => {
-        const content = <><span className="directory-sigil" style={!preview ? { viewTransitionName: 'agent-sigil-' + agent.id } : undefined}>
+        const content = <><GlassReflection /><span className="directory-sigil" style={!preview ? { viewTransitionName: 'agent-sigil-' + agent.id } : undefined}>
           <AgentSigil agent={agent} /></span>
           <span className="directory-label"><strong>{agent.name}</strong><span>{agent.scope}</span></span>
           <StatusMark agent={agent} label={!preview} /><Icon name="chevron" /></>;

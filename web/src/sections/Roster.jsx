@@ -1,3 +1,5 @@
+import { GlassReflection } from '../animations/interactions/GlassReflection';
+import { useAnimationVisibility } from '../animations/hooks/useAnimationVisibility';
 import { useEffect, useRef, useState } from 'react';
 import { BorderBeam, MagicBento, MaskReveal, SpotlightCard, responsiveSurface } from '../animations';
 import { AgentSigil, StatusMark } from '../components/AgentSigil';
@@ -24,6 +26,8 @@ function AgentLens({ agent, selected, mobile = false }) {
 export default function Roster({ route }) {
   const [selected, setSelected] = useState(0);
   const carousel = useRef(null);
+  const scope = useRef(null);
+  useAnimationVisibility(scope);
   useEffect(() => {
     if (route === '/codefence') {
       setSelected(0);
@@ -48,7 +52,7 @@ export default function Roster({ route }) {
     options[next].focus({ preventScroll: true });
   }
 
-  return <section className="section wrap roster" id="agents" tabIndex={-1} data-light="70 50 .85" data-thread-anchor>
+  return <section ref={scope} className="section wrap roster" id="agents" tabIndex={-1} data-light="70 50 .85" data-thread-anchor>
     <MaskReveal>Meet the eight.</MaskReveal>
     <p className="lead">CodeFence is in development. The other seven are planned.</p>
     <p className="status-legend"><StatusMark agent={agents[0]} label /><StatusMark agent={agents[1]} label /></p>
@@ -60,7 +64,7 @@ export default function Roster({ route }) {
               onFocus={() => select(index)} onClick={() => select(index)}
               onPointerEnter={event => { if (event.pointerType === 'mouse') select(index); }}
               onKeyDown={event => keyboard(event, index)}>
-              <AgentSigil agent={agent} /><span>{agent.name}</span><StatusMark agent={agent} />
+              <GlassReflection /><AgentSigil agent={agent} /><span>{agent.name}</span><StatusMark agent={agent} />
             </button>
           </li>)}
         </MagicBento>

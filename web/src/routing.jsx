@@ -17,7 +17,11 @@ export function focusSection(id, smooth = true) {
   section.focus({ preventScroll: true });
   const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
   const target = section.getBoundingClientRect().top + window.scrollY - margin;
-  scrollToPosition(target, smooth && !reducedMotion() && !section.closest('[data-motion="paused"]'));
+  const animate = smooth && !reducedMotion() && !section.closest('[data-motion="paused"]');
+  scrollToPosition(target, animate, () => {
+    const drift = section.getBoundingClientRect().top - margin;
+    if (Math.abs(drift) > 4) scrollToPosition(window.scrollY + drift, false);
+  });
 }
 
 export function SectionLink({ section, children, ...props }) {

@@ -6,9 +6,9 @@ import { useAnimations } from './motion.config';
 
 let activeScroll;
 
-export function scrollToPosition(target, smooth = true) {
+export function scrollToPosition(target, smooth = true, onComplete) {
   if (activeScroll) {
-    activeScroll.scrollTo(target, { immediate: !smooth });
+    activeScroll.scrollTo(target, { immediate: !smooth, onComplete });
   } else if (typeof target === 'number') {
     window.scrollTo({ top: target, behavior: smooth ? 'smooth' : 'instant' });
   } else {

@@ -112,3 +112,7 @@ dist/
 /android/.gradle/
 /android/app/build/
 /android/local.properties
+
+# Local screenshots for the redesign review
+/web/qa/before/
+/web/qa/after/
